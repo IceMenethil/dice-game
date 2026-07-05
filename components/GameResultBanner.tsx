@@ -26,7 +26,7 @@ export default function GameResultBanner({
       sx={{ mb: 3 }}
     >
       <AlertTitle>{result.isWin ? 'You won' : 'You lost'}</AlertTitle>
-      {reason}
+      {!result.isWin && reason}
     </Alert>
   );
 }

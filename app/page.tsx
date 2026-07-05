@@ -25,7 +25,7 @@ export default function Home() {
       <Container maxWidth='sm' sx={{ py: 4 }}>
         <GameResultBanner result={lastResult} />
 
-        <Box sx={{ mb: 4 }}>
+        <Box sx={{ mb: 2, maxWidth: 320, mx: 'auto' }}>
           <RollDisplay roll={lastResult?.roll ?? null} />
         </Box>
 

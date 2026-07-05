@@ -32,22 +32,38 @@ export default function GameControls({
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        gap: 2,
-        maxWidth: '420px',
+        maxWidth: '320px',
         mx: 'auto',
       }}
     >
       <RadioGroup
+        sx={{ gap: 2, mb: 4 }}
         row
         value={condition}
         onChange={(e) => onConditionChange(e.target.value as Condition)}
       >
-        <FormControlLabel value='less' control={<Radio />} label='Under' />
-        <FormControlLabel value='greater' control={<Radio />} label='Over' />
+        <FormControlLabel
+          sx={{ m: 0 }}
+          value='less'
+          control={<Radio />}
+          label='Under'
+          labelPlacement='start'
+        />
+        <FormControlLabel
+          sx={{ m: 0 }}
+          value='greater'
+          control={<Radio />}
+          label='Over'
+          labelPlacement='start'
+        />
       </RadioGroup>
 
-      <Box sx={{ width: '100%', px: 1 }}>
+      <Box sx={{ width: '100%', mb: 2 }}>
         <Slider
+          sx={{ height: 2 }}
+          aria-label='Temperature'
+          marks
+          step={10}
           value={threshold}
           min={0}
           max={100}
@@ -55,8 +71,12 @@ export default function GameControls({
           onChange={(_, val) => onThresholdChange(val as number)}
         />
         <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-          <Typography variant='caption'>0</Typography>
-          <Typography variant='caption'>100</Typography>
+          <Typography variant='caption' sx={{ fontSize: '14px' }}>
+            0
+          </Typography>
+          <Typography variant='caption' sx={{ fontSize: '14px' }}>
+            100
+          </Typography>
         </Box>
       </Box>
 

@@ -6,29 +6,18 @@ export default function RollDisplay({ roll }: { roll: number | null }) {
   return (
     <Box
       sx={{
-        width: 220,
-        height: 220,
+        width: '100%',
+        height: 200,
         mx: 'auto',
-        border: '1px solid',
-        borderColor: 'primary.main',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
+        borderRadius: '8px',
+        background: '#ececec'
       }}
     >
-      <Box
-        sx={{
-          border: '1px dashed',
-          borderColor: 'divider',
-          width: 140,
-          height: 140,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
-      >
+
         <Typography variant='h2'>{roll ?? '-'}</Typography>
       </Box>
-    </Box>
   );
 }

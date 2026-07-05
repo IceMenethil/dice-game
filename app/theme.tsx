@@ -5,8 +5,7 @@ import { AppRouterCacheProvider } from '@mui/material-nextjs/v14-appRouter';
 
 const theme = createTheme({
   palette: {
-    mode: 'dark',
-    primary: { main: '#7c4dff' },
+    primary: { main: '#9C27B0' },
   },
   typography: {
     fontFamily: 'var(--my-font-family)'
