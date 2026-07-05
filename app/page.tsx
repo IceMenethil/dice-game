@@ -1,20 +1,46 @@
-import { Button, Slider } from '@mui/material';
+'use client';
+
+import { Container, Box } from '@mui/material';
+import { useDiceGame } from '@/hooks/useDiceGame';
+import TopBar from '@/components/TopBar';
+import RollDisplay from '@/components/RollDisplay';
+import GameControls from '@/components/GameControls';
+import GameResultBanner from '@/components/GameResultBanner';
+import GameHistory from '@/components/GameHistory';
+
 export default function Home() {
+  const {
+    threshold,
+    setThreshold,
+    condition,
+    setCondition,
+    lastResult,
+    history,
+    play,
+  } = useDiceGame();
+
   return (
-    <div>
-      Home
-      <Button variant='contained'>Contained</Button>
-      <div style={{ width: '400px' }}>
-        <Slider
-          aria-label='Small steps'
-          defaultValue={0.00000005}
-          step={10}
-          marks
-          min={0}
-          max={100}
-          valueLabelDisplay='auto'
+    <>
+      <TopBar />
+      <Container maxWidth='sm' sx={{ py: 4 }}>
+        <GameResultBanner result={lastResult} />
+
+        <Box sx={{ mb: 4 }}>
+          <RollDisplay roll={lastResult?.roll ?? null} />
+        </Box>
+
+        <GameControls
+          threshold={threshold}
+          onThresholdChange={setThreshold}
+          condition={condition}
+          onConditionChange={setCondition}
+          onPlay={play}
         />
-      </div>
-    </div>
+
+        <Box sx={{ mb: 4 }}>
+          <GameHistory history={history} />
+        </Box>
+      </Container>
+    </>
   );
 }
