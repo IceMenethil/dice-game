@@ -3,7 +3,11 @@
 import { Alert, AlertTitle } from '@mui/material';
 import { GameResult } from '@/types/dice';
 
-export default function GameResultBanner({ result }: { result: GameResult | null }) {
+export default function GameResultBanner({
+  result,
+}: {
+  result: GameResult | null;
+}) {
   if (!result) return null;
 
   const reason =
@@ -18,7 +22,7 @@ export default function GameResultBanner({ result }: { result: GameResult | null
   return (
     <Alert
       severity={result.isWin ? 'success' : 'error'}
-      variant="filled"
+      variant='filled'
       sx={{ mb: 3 }}
     >
       <AlertTitle>{result.isWin ? 'You won' : 'You lost'}</AlertTitle>

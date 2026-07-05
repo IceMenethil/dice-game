@@ -27,7 +27,7 @@ export default function RollDisplay({ roll }: { roll: number | null }) {
           justifyContent: 'center',
         }}
       >
-        <Typography variant="h2">{roll ?? '-'}</Typography>
+        <Typography variant='h2'>{roll ?? '-'}</Typography>
       </Box>
     </Box>
   );
